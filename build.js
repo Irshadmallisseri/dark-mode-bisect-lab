@@ -1,1 +1,1 @@
-const buildNumber = 11;
+const buildNumber = 12;
