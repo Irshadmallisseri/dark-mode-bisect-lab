@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Switch Lab</title>
+<link rel="stylesheet" href="theme.css">
+<main>
+  <p class="eyebrow">THEME SWITCH LAB</p>
+  <h1>Does dark mode still work?</h1>
+  <p>The current theme is <strong id="mode">Light</strong>.</p>
+  <button type="button" id="toggle" aria-pressed="false">Toggle theme</button>
+  <p class="build" id="build"></p>
+</main>
+<script src="build.js"></script>
+<script>
+const toggle = document.querySelector('#toggle');
+document.querySelector('#build').textContent = 'Demo build ' + buildNumber;
+toggle.addEventListener('click', () => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('#mode').textContent = dark ? 'Dark' : 'Light';
+  toggle.setAttribute('aria-pressed', String(dark));
+});
+</script>
+</html>
